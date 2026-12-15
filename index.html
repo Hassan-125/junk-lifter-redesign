@@ -7,18 +7,22 @@
 <meta name="claude:search" content="A redesigned homepage demo for a junk removal and hauling company in Orange County, California. Visitors see a navy and green hero with a two-step free-estimate form, photo service cards, a swipeable commercial gallery, a five-step process, service area, FAQ and a sticky mobile call bar. It resembles a modern local-service landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="hero-truck.webp" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 </head>
 <body data-page="home">
 <main id="main">
 <style>
 .hero{position:relative;background:var(--navy);color:#dfe8f3;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:url(hero.webp) right center/cover no-repeat;opacity:.38}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 30%,rgba(14,35,64,.72) 60%,rgba(14,35,64,.35))}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;animation:drivein 1.4s cubic-bezier(.2,.7,.2,1) both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,35,64,.96) 0%,rgba(14,35,64,.88) 34%,rgba(14,35,64,.45) 52%,rgba(14,35,64,0) 66%);pointer-events:none}
+@keyframes drivein{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:76px;min-height:clamp(520px,66vh,680px)}
+.hbadge{position:absolute;z-index:2;right:4%;bottom:28px;display:flex;gap:12px;align-items:center;padding:12px 18px;border-radius:16px;background:rgba(14,35,64,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 14px var(--h);box-shadow:0 20px 40px -18px rgba(0,0,0,.6);animation:float 5s ease-in-out infinite}
+.hbadge b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--navy)}
+.hbadge small{display:block;font-weight:500;color:#b9c8d8;font-size:12px}
 .hero .kicker{color:var(--lime)}
-.hero h1{color:#fff;font-size:clamp(34px,5.2vw,58px);line-height:1.05;font-weight:800}
+.hero h1{color:#fff;font-size:clamp(32px,4.4vw,54px);line-height:1.05;font-weight:800}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero p.lead{color:#cfdbe8;font-size:18px;margin:0 0 26px}
 .seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px;margin-bottom:22px}
@@ -28,9 +32,13 @@
 .hbtns .bo{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0;list-style:none;font-size:14.5px;color:#e6eef6}
 .chips li{display:flex;align-items:center;gap:8px}.chips .ico{color:var(--lime)}
-@media(max-width:940px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.hero::after{background:linear-gradient(180deg,rgba(14,35,64,.7),var(--navy) 55%)}}
+@media(max-width:940px){.hero .hbg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2/1;object-position:center;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}.hero::after{display:none}.hero .wrap{grid-template-columns:1fr;padding-top:8px;min-height:0}.hbadge{display:none}}
+.qsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:900px){.qsec .wrap{grid-template-columns:1fr;gap:28px}}
 </style>
 <section class="hero" id="top">
+ <img class="hbg" src="hero-truck.webp" width="1154" height="573" alt="Junk Lifter box truck in front of an office building" fetchpriority="high">
+ <div class="hbadge"><b><svg class="ico"><use href="#i-phone"/></svg></b><span>Call or text<small>(951) 744-1444 · 7 days, 7–7</small></span></div>
  <div class="wrap">
   <div>
    <p class="kicker">Junk removal &amp; hauling · Fountain Valley, CA</p>
@@ -40,7 +48,7 @@
    </div>
    <p class="lead" id="aud">Office, retail, warehouse and restaurant cleanouts – our uniformed, insured crew works around your schedule and leaves the space ready for what's next.</p>
    <div class="hbtns">
-    <a class="btn bg" href="#quote">Get my free estimate <svg class="ico"><use href="#i-arrow"/></svg></a>
+    <a class="btn bg" href="#estimate">Get my free estimate <svg class="ico"><use href="#i-arrow"/></svg></a>
     <a class="btn bo" href="sms:+19517441444"><svg class="ico"><use href="#i-msg"/></svg> Text us a photo</a>
    </div>
    <ul class="chips">
@@ -51,11 +59,16 @@
    </ul>
   </div>
 
-  <div id="quote">
-   <div data-qf></div>
-  </div>
  </div>
 </section>
+<section class="sec alt qsec" id="estimate"><div class="wrap">
+ <div>
+  <p class="kicker">Free estimate</p><h2>Get your price in under a minute</h2>
+  <p class="lead">Tell us what needs to go, add a photo if you can, and we'll call or text you back with a price – agreed before any work starts.</p>
+  <ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg><span><b>No obligation</b> – estimates are always free</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Same-day pickups</b> when the schedule allows</span></li><li><svg class="ico"><use href="#i-check"/></svg><span><b>Prefer to talk?</b> Call or text (951) 744-1444</span></li></ul>
+ </div>
+ <div id="quote"><div data-qf></div></div>
+</div></section>
 
 <style>
 .strip{background:#fff;border-bottom:1px solid var(--line)}
@@ -92,7 +105,7 @@
 @media(max-width:560px){.bento{grid-template-columns:1fr}.c1,.c2,.plain{grid-column:span 1}}
 </style>
 <section class="sec" id="services"><div class="wrap">
- <div class="shead"><div><p class="kicker">Our services</p><h2>What we haul</h2><p class="lead">From large-scale commercial cleanouts to household clutter – we handle it. One-time &amp; scheduled pickups, Mon–Sun, 7 AM – 7 PM.</p></div><a class="btn bo" style="color:var(--green2)" href="#quote">Get a quote</a></div>
+ <div class="shead"><div><p class="kicker">Our services</p><h2>What we haul</h2><p class="lead">From large-scale commercial cleanouts to household clutter – we handle it. One-time &amp; scheduled pickups, Mon–Sun, 7 AM – 7 PM.</p></div><a class="btn bo" style="color:var(--green2)" href="#estimate">Get a quote</a></div>
  <div class="bento" id="bento"></div>
 </div></section>
 
@@ -168,7 +181,7 @@
 <section class="sec alt" id="plans"><div class="wrap">
  <p class="kicker">Pickups</p><h2>One-time &amp; scheduled pickups</h2><p class="lead" style="margin-bottom:32px">Mon–Sun, 7 AM – 7 PM, for businesses and homes.</p>
  <div class="plans">
-  <div class="plan"><span class="tag">Homes &amp; single jobs</span><h3>One-time pickup</h3><p>Furniture &amp; appliances, garage and full-home cleanouts, yard and construction debris.</p><ul><li><svg class="ico"><use href="#i-check"/></svg>Free on-site or photo estimate</li><li><svg class="ico"><use href="#i-check"/></svg>Same-day when available</li><li><svg class="ico"><use href="#i-check"/></svg>We load, haul &amp; sweep up</li></ul><a class="btn bg" href="#quote">Book a pickup</a></div>
+  <div class="plan"><span class="tag">Homes &amp; single jobs</span><h3>One-time pickup</h3><p>Furniture &amp; appliances, garage and full-home cleanouts, yard and construction debris.</p><ul><li><svg class="ico"><use href="#i-check"/></svg>Free on-site or photo estimate</li><li><svg class="ico"><use href="#i-check"/></svg>Same-day when available</li><li><svg class="ico"><use href="#i-check"/></svg>We load, haul &amp; sweep up</li></ul><a class="btn bg" href="#estimate">Book a pickup</a></div>
   <div class="plan f"><span class="tag">Businesses &amp; property managers</span><h3>Pickup plans for businesses</h3><p>Recurring hauling for offices, retail, warehouses and multi-location portfolios.</p><ul><li><svg class="ico"><use href="#i-check"/></svg>Weekly, bi-weekly or on-call schedules</li><li><svg class="ico"><use href="#i-check"/></svg>One point of contact for every location</li><li><svg class="ico"><use href="#i-check"/></svg>Insured, uniformed crew</li></ul><a class="btn bo" href="business-plans.html">See pickup plans</a></div>
  </div>
  <div class="gv">

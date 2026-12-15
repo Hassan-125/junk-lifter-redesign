@@ -182,3 +182,81 @@ footer.site h3{color:#fff;font-size:16px}footer.site a{text-decoration:none;colo
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .job .cat{font:600 12.5px var(--h);color:var(--green2);margin:14px 0 2px}.job h3{margin:0 0 4px;font-size:18px}.job p{margin:0;font-size:14.5px}
 .hero .demo{color:#9fb0c4}
+
+/* ===== motion & 3D ===== */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--lime),var(--green));z-index:100;pointer-events:none}
+header.site .wrap{transition:min-height .3s}header.site .logo img{transition:width .3s}
+header.site.scrolled{box-shadow:0 10px 30px -18px rgba(14,35,64,.35)}header.site.scrolled .wrap{min-height:62px}header.site.scrolled .logo img{width:84px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.zoom{transform:scale(.92) translateY(20px)}.reveal.fl{transform:translateX(-50px)}.reveal.fr{transform:translateX(50px)}
+.reveal.in{opacity:1;transform:none}
+/* buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s;z-index:-1;pointer-events:none}
+.btn:hover::after{left:150%}
+.btn .ico{transition:transform .25s}.btn:hover .ico{transform:translateX(4px)}
+.btn.bg:hover{box-shadow:0 12px 28px -10px rgba(63,154,38,.7)}
+.hero .hbtns .bg{animation:ring 2.8s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(140,198,63,.6)}70%{box-shadow:0 0 0 16px rgba(140,198,63,0)}100%{box-shadow:0 0 0 0 rgba(140,198,63,0)}}
+/* hero life */
+.hero .hbg{translate:var(--hx,0) var(--hy,0);transition:translate .5s ease-out}
+.phero .bgimg{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{scale:1.02}to{scale:1.14}}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.blob.b1{width:380px;height:380px;background:var(--lime);left:-120px;top:-80px}
+.blob.b2{width:320px;height:320px;background:#2c7be5;right:8%;bottom:-140px;animation-duration:18s;opacity:.25}
+@keyframes drift{to{translate:120px 60px;scale:1.2}}
+#quote{perspective:1200px}
+#quote .qf{animation:float 6s ease-in-out infinite;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s ease-out;transform-style:preserve-3d}
+#quote .qf:focus-within{animation-play-state:paused}
+@keyframes float{50%{translate:0 -12px}}
+.area img,.float{animation:float 5s ease-in-out infinite}
+.hero h1 em{background:linear-gradient(90deg,var(--lime),#c6f27a,var(--lime));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+/* services marquee (moves left -> right) */
+.marq{position:relative;overflow:hidden;background:var(--green);color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq.alt2{background:var(--navy)}
+.marq .track{display:flex;width:max-content;animation:marq 45s linear infinite}
+.marq.alt2 .track{animation-duration:60s}
+.marq:hover .track{animation-play-state:paused}
+.marq a{display:inline-flex;align-items:center;gap:12px;padding:20px 28px;font:700 clamp(16px,1.9vw,22px)/1 var(--h);color:#fff;text-decoration:none;white-space:nowrap;transition:color .2s}
+.marq a:hover{color:var(--navy)}.marq.alt2 a:hover{color:var(--lime)}
+.marq a .ico{width:22px;height:22px;color:var(--lime);transition:transform .4s}.marq.alt2 a .ico{color:var(--green)}
+.marq a:hover .ico{transform:rotate(360deg) scale(1.2)}
+.marq i.sep{align-self:center;width:10px;height:10px;background:var(--lime);transform:rotate(45deg);flex:none}
+.marq.alt2 a{font-size:clamp(14px,1.5vw,17px);font-weight:600;padding:14px 24px;color:#cfdbe8}
+@keyframes marq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+/* 3D tilt cards */
+.card,.scard,.tile,.slide,.plan,.gv,.help,.job .ba{transform-style:preserve-3d;will-change:transform}
+.scard,.tile,.slide,.plan{position:relative;overflow:hidden}
+.tiltable::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:3;border-radius:inherit}
+.tiltable:hover::after{opacity:1}
+.tiltable.tilting{transition:transform .12s ease-out,box-shadow .3s!important;box-shadow:0 30px 50px -24px rgba(14,35,64,.45)}
+.scard img,.slide img,.why .ph img,.split img.ph{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.scard:hover img,.slide:hover img,.why .ph:hover img,.split img.ph:hover{transform:scale(1.07)}
+.split img.ph{overflow:hidden}
+.tile .ic,.plain .ic{transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.tile:hover .ic,.card.plain:hover .ic{transform:rotate(-10deg) scale(1.15);background:var(--green);color:#fff}
+.card .go{transition:transform .35s,background .2s}.card:hover .go{transform:rotate(-45deg) scale(1.1)}
+/* steps */
+.steps::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.steps.in::before{transform:none}
+@media(max-width:860px){.steps::before{transform:scaleY(0);transform-origin:top}.steps.in::before{transform:none}}
+.steps .n{transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s}
+.steps li:hover .n{transform:scale(1.15) rotate(8deg);background:var(--green)}
+.steps li:last-child .n{animation:ring 2.8s infinite}
+/* misc hovers */
+nav.main>a,nav.main .dd>a{position:relative}
+nav.main>a::before,nav.main .dd>a::before{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--green);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+nav.main>a:hover::before,nav.main .dd>a:hover::before{transform:scaleX(1)}
+.menu a{transition:background .2s,transform .2s}.menu a:hover{transform:translateX(4px)}
+.menu img{transition:transform .3s}.menu a:hover img{transform:scale(1.1) rotate(-3deg)}
+.tags span,.cities span{transition:transform .25s,background .25s,color .25s}
+.tags span:hover,.cities span:hover{transform:translateY(-3px);background:var(--green);color:#fff;border-color:var(--green)}
+details{transition:background .3s}details:hover summary{color:var(--green2)}
+.ticks li .ico{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.ticks li:hover .ico{transform:scale(1.2) rotate(-12deg)}
+footer.site a{transition:color .2s,transform .2s}footer.site .cols a:hover{transform:translateX(4px)}
+.svc span:hover{border-color:var(--lime);transform:translateY(-2px)}
+.chips button{transition:transform .2s,background .2s}.chips button:hover{transform:translateY(-2px)}
+.job{transition:opacity .4s,transform .4s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}.marq .track{animation:none!important}}
