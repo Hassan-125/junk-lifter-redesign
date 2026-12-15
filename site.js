@@ -230,7 +230,7 @@ const fxInit=()=>{
  const qf=$('#quote');if(qf){qf.classList.add('reveal','fr');qf.style.setProperty('--d','.35s')}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{hk.forEach(el=>el.classList.add('in'));qf&&qf.classList.add('in')}));
  // scroll reveal
- const sel='main section:not(.hero):not(.phero) h2, main section:not(.hero):not(.phero) .kicker, main section:not(.hero):not(.phero) .lead, .card, .scard, .tile, .rail, .plan, .steps li, details, .ticks li, .why .ph, .split > img.ph, .job, .gv, .cities span, .strip .s, .hh > div, .help, .split > div > .ba, .area > img, .cta h2, .cta .row, .area-g';
+ const sel='main section:not(.hero):not(.phero) h2, main section:not(.hero):not(.phero) .kicker, main section:not(.hero):not(.phero) .lead, .card, .scard, .tile, .rail, .plan, .steps li, details, .ticks li, .why .ph, .split > img.ph, .job, .gv, .cities span, .stat, .hh > div, .help, .split > div > .ba, .area > img, .cta h2, .cta .row, .area-g';
  const els=$$(sel).filter(e=>!e.closest('.hero,.phero,.menu,.drawer,.qf'));
  els.forEach(el=>{el.classList.add('reveal');const sib=[...el.parentElement.children].filter(c=>c.matches(sel));const i=Math.min(sib.indexOf(el),7);el.style.setProperty('--d',(i*0.08)+'s');
   if(el.matches('.why .ph,.split > img.ph,.split > div > .ba'))el.classList.add(el.closest('.rev')?'fr':'fl');
@@ -241,11 +241,11 @@ const fxInit=()=>{
  // counters
  const count=el=>{const m=el.dataset.v.match(/^(\D*)(\d+)(.*)$/);if(!m||reduce){el.textContent=el.dataset.v;return}const end=+m[2],t0=performance.now(),dur=1400;
   const tick=t=>{const k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);el.textContent=m[1]+Math.round(end*e)+m[3];if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
- $$('.strip b, .tile > b').forEach(b=>{if(!/\d/.test(b.textContent))return;b.dataset.v=b.textContent;b.classList.add('cnt');b.textContent=b.textContent.replace(/\d+/,'0');io.observe(b)});
+ $$('.stat .num, .tile > b').forEach(b=>{if(!/\d/.test(b.textContent))return;b.dataset.v=b.textContent;b.classList.add('cnt');b.textContent=b.textContent.replace(/\d+/,'0');io.observe(b)});
  if(reduce)$$('.reveal').forEach(e=>e.classList.add('in'));
  // 3D tilt
  if(fine&&!reduce){
-  const T='.card,.scard,.tile,.slide,.plan,.gv,.help,.ticks-img';
+  const T='.card,.scard,.tile,.slide,.plan,.gv,.help,.stat';
   $$(T).forEach(e=>e.classList.add('tiltable'));
   let cur=null;
   document.addEventListener('pointermove',e=>{const el=e.target.closest(T);if(cur&&cur!==el){cur.style.transform='';cur.classList.remove('tilting');cur=null}
