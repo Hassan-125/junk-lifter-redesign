@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A redesigned homepage demo for a junk removal and hauling company in Orange County, California. Visitors see a navy and green hero with a two-step free-estimate form, photo service cards, a swipeable commercial gallery, a five-step process, service area, FAQ and a sticky mobile call bar. It resembles a modern local-service landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hero-truck.webp" fetchpriority="high">
+<link rel="preload" as="image" href="hero-banner.webp" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 </head>
 <body data-page="home">
@@ -51,22 +51,40 @@
 #quote .qf .btn{min-height:44px}
 #quote .demo{margin-top:6px}
 @media(max-width:940px){.hero .wrap{grid-template-columns:1fr!important;padding-top:0!important}.htxt{max-width:none}}
+
+/* v3: form at the left edge, truck banner, text on the road below the truck */
+.hero{background:#15181d;min-height:clamp(600px,50vw,820px)}
+.hero .hbg{inset:0!important;height:100%!important;object-position:right top!important;-webkit-mask-image:none!important;mask-image:none!important}
+.hero::after{display:none!important}
+.hero .wrap{max-width:none!important;padding:28px clamp(20px,2.5vw,40px) 40px!important;grid-template-columns:370px minmax(0,1fr)!important;align-items:stretch!important;min-height:clamp(600px,50vw,820px)!important;gap:clamp(40px,6vw,120px)!important}
+#quote{align-self:start}
+.htxt{max-width:none!important;align-self:end;padding-top:0;padding-right:clamp(0px,3vw,60px)}
+.htxt .kicker{margin-bottom:6px}
+.hero h1{font-size:clamp(28px,2.7vw,40px)!important;margin-bottom:10px!important;white-space:nowrap;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.hero p.lead{color:#e8eef5!important}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hrow .lead{margin:0!important;max-width:40ch}
+.hero .hbtns .bo{background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+@media(max-width:1180px){.hero h1{white-space:normal}}
+#quote .svc label:last-child{grid-column:span 2}
+#quote .demo{color:#8f9aa8}
+@media(max-width:940px){.hero{background:#15181d;min-height:0}.hero .hbg{position:relative!important;height:auto!important;aspect-ratio:2/1;object-position:right top!important;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent)!important;mask-image:linear-gradient(180deg,#000 80%,transparent)!important}.htxt{order:-1;padding:0!important}.hero .wrap{padding:0 20px 28px!important;grid-template-columns:1fr!important;gap:24px!important;min-height:0!important}.hero h1{white-space:normal}}
 .qsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 @media(max-width:900px){.qsec .wrap{grid-template-columns:1fr;gap:28px}}
 </style>
 <section class="hero" id="top">
- <img class="hbg" src="hero-truck.webp" width="1154" height="573" alt="Junk Lifter box truck in front of an office building" fetchpriority="high">
+ <img class="hbg" src="hero-banner.webp" width="1600" height="800" alt="Junk Lifter box truck in front of an office building" fetchpriority="high">
  <div class="wrap">
+  <div id="quote"><div data-qf></div></div>
   <div class="htxt">
    <p class="kicker">Orange County · Fountain Valley, CA</p>
    <h1>Junk removal for <em>businesses</em> &amp; homes</h1>
-   <p class="lead">Free estimates, same-day pickups and a fully insured crew.</p>
+   <div class="hrow"><p class="lead">Free estimates, same-day pickups and a fully insured crew.</p>
    <div class="hbtns">
     <a class="btn bg" href="#quote">Get my free estimate <svg class="ico"><use href="#i-arrow"/></svg></a>
     <a class="btn bo" href="tel:+19517441444"><svg class="ico"><use href="#i-phone"/></svg> (951) 744-1444</a>
-   </div>
+   </div></div>
   </div>
-  <div id="quote"><div data-qf></div></div>
  </div>
 </section>
 <style>
