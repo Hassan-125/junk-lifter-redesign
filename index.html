@@ -33,29 +33,38 @@
 .chips{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:0;list-style:none;font-size:14.5px;color:#e6eef6}
 .chips li{display:flex;align-items:center;gap:8px}.chips .ico{color:var(--lime)}
 @media(max-width:940px){.hero .hbg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2/1;object-position:center;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}.hero::after{display:none}.hero .wrap{grid-template-columns:1fr;padding-top:8px;min-height:0}.hbadge{display:none}}
+
+/* v2 hero: less text, clearer truck, compact form */
+.hero .hbg{object-position:center 40%}
+.hero::after{background:linear-gradient(90deg,rgba(14,35,64,.94) 0%,rgba(14,35,64,.88) 30%,rgba(14,35,64,.55) 41%,rgba(14,35,64,0) 52%)!important}
+.hero .wrap{grid-template-columns:minmax(0,1fr) 370px!important;min-height:clamp(500px,62vh,620px)!important;padding-top:48px!important;padding-bottom:56px!important}
+.htxt{max-width:500px}
+.hero h1{font-size:clamp(30px,3.6vw,46px)!important;margin-bottom:14px}
+.hero p.lead{font-size:17px;margin-bottom:22px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero .hbtns{margin-bottom:0}
+#quote .qf .hd{padding:13px 18px}#quote .qf .hd h2{font-size:17px}
+#quote .qf form{padding:14px 16px 16px}
+#quote .qf label.t{font-size:13px;margin-bottom:8px}
+#quote .svc{gap:6px;margin-bottom:10px}
+#quote .svc span{min-height:36px;padding:5px 10px;font-size:12.5px;border-radius:8px}
+#quote .up{padding:8px 12px;font-size:12.5px;margin-bottom:10px}
+#quote .qf .btn{min-height:44px}
+#quote .demo{margin-top:6px}
+@media(max-width:940px){.hero .wrap{grid-template-columns:1fr!important;padding-top:0!important}.htxt{max-width:none}}
 .qsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 @media(max-width:900px){.qsec .wrap{grid-template-columns:1fr;gap:28px}}
 </style>
 <section class="hero" id="top">
  <img class="hbg" src="hero-truck.webp" width="1154" height="573" alt="Junk Lifter box truck in front of an office building" fetchpriority="high">
  <div class="wrap">
-  <div>
-   <p class="kicker">Junk removal &amp; hauling · Fountain Valley, CA</p>
-   <h1>Commercial &amp; residential junk removal in <em>Orange County</em></h1>
-   <div class="seg" role="group" aria-label="Who is this for">
-    <button aria-pressed="true" data-a="biz">Businesses</button><button aria-pressed="false" data-a="prop">Properties</button><button aria-pressed="false" data-a="home">Homes</button>
-   </div>
-   <p class="lead" id="aud">Office, retail, warehouse and restaurant cleanouts – our uniformed, insured crew works around your schedule and leaves the space ready for what's next.</p>
+  <div class="htxt">
+   <p class="kicker">Orange County · Fountain Valley, CA</p>
+   <h1>Junk removal for <em>businesses</em> &amp; homes</h1>
+   <p class="lead">Free estimates, same-day pickups and a fully insured crew.</p>
    <div class="hbtns">
     <a class="btn bg" href="#quote">Get my free estimate <svg class="ico"><use href="#i-arrow"/></svg></a>
-    <a class="btn bo" href="sms:+19517441444"><svg class="ico"><use href="#i-msg"/></svg> Text us a photo</a>
+    <a class="btn bo" href="tel:+19517441444"><svg class="ico"><use href="#i-phone"/></svg> (951) 744-1444</a>
    </div>
-   <ul class="chips">
-    <li><svg class="ico"><use href="#i-shield"/></svg>Fully insured</li>
-    <li><svg class="ico"><use href="#i-clock"/></svg>Same-day when available</li>
-    <li><svg class="ico"><use href="#i-leaf"/></svg>We donate &amp; recycle</li>
-    <li><svg class="ico"><use href="#i-check"/></svg>Price agreed before we start</li>
-   </ul>
   </div>
   <div id="quote"><div data-qf></div></div>
  </div>
