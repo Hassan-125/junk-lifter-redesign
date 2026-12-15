@@ -217,14 +217,17 @@ header.site.scrolled{box-shadow:0 10px 30px -18px rgba(14,35,64,.35)}header.site
 .marq{position:relative;overflow:hidden;background:var(--green);color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .marq.alt2{background:var(--navy)}
 .marq .track{display:flex;width:max-content;animation:marq 45s linear infinite}
-.marq.alt2 .track{animation-duration:60s}
+.marq.alt2{-webkit-mask-image:none;mask-image:none}
+.marq.alt2 .track{animation:none;width:auto;max-width:none;margin:0 auto;padding:6px 12px;flex-wrap:wrap;justify-content:center}
 .marq:hover .track{animation-play-state:paused}
 .marq a{display:inline-flex;align-items:center;gap:12px;padding:20px 28px;font:700 clamp(16px,1.9vw,22px)/1 var(--h);color:#fff;text-decoration:none;white-space:nowrap;transition:color .2s}
 .marq a:hover{color:var(--navy)}.marq.alt2 a:hover{color:var(--lime)}
 .marq a .ico{width:22px;height:22px;color:var(--lime);transition:transform .4s}.marq.alt2 a .ico{color:var(--green)}
 .marq a:hover .ico{transform:rotate(360deg) scale(1.2)}
 .marq i.sep{align-self:center;width:10px;height:10px;background:var(--lime);transform:rotate(45deg);flex:none}
-.marq.alt2 a{font-size:clamp(14px,1.5vw,17px);font-weight:600;padding:14px 24px;color:#cfdbe8}
+.marq.alt2 a{font-size:clamp(13px,1.05vw,15px);font-weight:600;padding:12px 11px;gap:7px;color:#cfdbe8}
+.marq.alt2 a .ico{width:18px;height:18px}
+@media(max-width:640px){.marq.alt2 .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 10px}.marq.alt2 a{white-space:normal;font-size:12.5px;line-height:1.3;padding:7px 6px}}
 @keyframes marq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 /* 3D tilt cards */
 .card,.scard,.tile,.slide,.plan,.gv,.help,.job .ba{transform-style:preserve-3d;will-change:transform}

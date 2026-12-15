@@ -213,11 +213,11 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 // services marquee below hero (moves left -> right)
 const MQ=[['Office Cleanouts','commercial.html#offices','truck'],['Retail Cleanouts','commercial.html#retail','tag'],['Warehouse Removal','industrial.html','truck'],['Restaurant Equipment','commercial.html#restaurants','shield'],['Furniture Hauling','commercial.html#furniture','truck'],['Construction Debris','construction.html','shield'],['Residential Cleanouts','residential.html','check'],['Garage Cleanouts','residential.html','check'],['Demolition Services','demolition.html','shield'],['Pickup Plans','business-plans.html','cal'],['Yard Debris','residential.html','leaf'],['Appliance Removal','residential.html','truck']];
-const MQ2=['Free estimates','Same-day pickups when available','Fully insured crew','Donate & recycle','Open 7 days · 7 AM – 7 PM','48 cities served','Price agreed before we start'];
+const MQ2=['Free estimates','Same-day when available','Fully insured crew','Donate & recycle','Open 7 days, 7 AM–7 PM','48 cities served','Price agreed up front'];
 const heroEl=document.querySelector('.hero,.phero');
 if(heroEl){const row=MQ.map(([t,h,i])=>`<a href="${h}">${ic(i)}${t}</a><i class="sep"></i>`).join('');
  const row2=MQ2.map(t=>`<a href="book.html">${ic('check')}${t}</a>`).join('');
- heroEl.insertAdjacentHTML('afterend',`<div class="marq" aria-label="Our services"><div class="track">${row}${row}</div></div>`+(page==='home'?`<div class="marq alt2" aria-hidden="true"><div class="track">${row2}${row2}${row2}${row2}</div></div>`:''));
+ heroEl.insertAdjacentHTML('afterend',`<div class="marq" aria-label="Our services"><div class="track">${row}${row}</div></div>`+(page==='home'?`<div class="marq alt2" aria-label="Why Junk Lifter"><div class="track">${row2}</div></div>`:''));
  heroEl.insertAdjacentHTML('afterbegin','<span class="blob b1"></span><span class="blob b2"></span>');}
 document.body.insertAdjacentHTML('afterbegin','<div class="prog"></div>');
 const hdr=$('header.site'),prog=$('.prog');
