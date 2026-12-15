@@ -80,7 +80,7 @@ window.JL={$, $$, ic, S, ORDER, FAQ, STEPS};
 /* ---------- shared pieces ---------- */
 const href=p=>p==='home'?'index.html':p+'.html';
 const isSvc=page==='services'||S[page];
-const estimate=page==='home'?'#estimate':'book.html';
+const estimate=page==='home'?'#quote':'book.html';
 const header=`<div class="top"><div class="wrap"><div><b>Coming soon</b>San Diego County · Now booking across Orange County</div><div class="hrs"><span>Open 7 days · 7 AM – 7 PM</span><a href="mailto:info@junklifter.com">info@junklifter.com</a></div></div></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Junk Lifter home"><img src="logo.webp" width="480" height="319" alt="Junk Lifter – Junk Removal &amp; Hauling"></a>
@@ -223,14 +223,14 @@ document.body.insertAdjacentHTML('afterbegin','<div class="prog"></div>');
 const hdr=$('header.site'),prog=$('.prog');
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hdr.classList.toggle('scrolled',y>40);prog.style.setProperty('--sp',h>0?y/h:0)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-setTimeout(()=>{
+const fxInit=()=>{
  // hero entrance
  const hk=$$('.hero .wrap > div:first-child > *, .phero .wrap > *');
  hk.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--d',(i*0.09)+'s')});
  const qf=$('#quote');if(qf){qf.classList.add('reveal','fr');qf.style.setProperty('--d','.35s')}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{hk.forEach(el=>el.classList.add('in'));qf&&qf.classList.add('in')}));
  // scroll reveal
- const sel='main section:not(.hero):not(.phero) h2, main section:not(.hero):not(.phero) .kicker, main section:not(.hero):not(.phero) .lead, .card, .scard, .tile, .slide, .plan, .steps li, details, .ticks li, .why .ph, .split > img.ph, .job, .gv, .cities span, .strip .s, .hh > div, .help, .split > div > .ba, .area > img, .cta h2, .cta .row, .area-g';
+ const sel='main section:not(.hero):not(.phero) h2, main section:not(.hero):not(.phero) .kicker, main section:not(.hero):not(.phero) .lead, .card, .scard, .tile, .rail, .plan, .steps li, details, .ticks li, .why .ph, .split > img.ph, .job, .gv, .cities span, .strip .s, .hh > div, .help, .split > div > .ba, .area > img, .cta h2, .cta .row, .area-g';
  const els=$$(sel).filter(e=>!e.closest('.hero,.phero,.menu,.drawer,.qf'));
  els.forEach(el=>{el.classList.add('reveal');const sib=[...el.parentElement.children].filter(c=>c.matches(sel));const i=Math.min(sib.indexOf(el),7);el.style.setProperty('--d',(i*0.08)+'s');
   if(el.matches('.why .ph,.split > img.ph,.split > div > .ba'))el.classList.add(el.closest('.rev')?'fr':'fl');
@@ -253,8 +253,9 @@ setTimeout(()=>{
    el.classList.add('tilting');el.style.transform=`perspective(900px) rotateY(${(px-.5)*amt}deg) rotateX(${(.5-py)*amt}deg) translateZ(0) scale(1.025)`;el.style.setProperty('--mx',px*100+'%');el.style.setProperty('--my',py*100+'%')},{passive:true});
   document.addEventListener('pointerleave',()=>{if(cur){cur.style.transform='';cur.classList.remove('tilting');cur=null}});
   // hero parallax + 3D form
-  const H=$('.hero');if(H)H.addEventListener('pointermove',e=>{const r=H.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;H.style.setProperty('--hx',(-x*22)+'px');H.style.setProperty('--hy',(-y*12)+'px')});
+  const H=$('.hero');if(H)H.addEventListener('pointermove',e=>{const r=H.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;H.style.setProperty('--hx',(-x*22)+'px');H.style.setProperty('--hy',(-y*12)+'px');const q=$('#quote .qf');if(q&&!q.matches(':focus-within')){q.style.setProperty('--ry',(x*8)+'deg');q.style.setProperty('--rx',(-y*6)+'deg')}});
   const Q=$('.qsec');if(Q)Q.addEventListener('pointermove',e=>{const r=Q.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const q=$('#quote .qf');if(q&&!q.matches(':focus-within')){q.style.setProperty('--ry',(x*8)+'deg');q.style.setProperty('--rx',(-y*6)+'deg')}});
  }
-},0);
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fxInit);else setTimeout(fxInit,0);
 }
